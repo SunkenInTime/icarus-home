@@ -27,6 +27,6 @@ Lineups live right inside the strategy they belong to, next to the plays they su
 ## Get Icarus
 
 - [Download Icarus for Windows](https://icarusstrats.com/#download)
-- [Open the web version (beta)](https://beta.icarusstrats.com)
+- [Open the web version (beta)](https://app.icarusstrats.com)
 - [Icarus product guide](https://icarusstrats.com/index.md)
 - [Join the Icarus Discord](https://discord.gg/PN2uKwCqYB)

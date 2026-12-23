@@ -1,5 +1,6 @@
 "use client";
 
+import { siteConfig } from "@/app/seo";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -228,12 +229,12 @@ export default function SunSection({ versionInfo }: { versionInfo: VersionInfo }
                         Lineups
                     </Link>
                     <a
-                        href="https://beta.icarusstrats.com"
+                        href={siteConfig.webAppOrigin}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 transition-colors hover:text-white"
                     >
-                        Web beta
+                        Open in browser
                     </a>
                     <span aria-hidden style={{ color: palette.dim }}>
                         ·

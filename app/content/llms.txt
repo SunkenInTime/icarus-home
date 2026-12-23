@@ -22,7 +22,7 @@ Icarus is local-first: the Windows app works offline with no account. Signing in
 ## Site
 
 - [Icarus Strats home](https://icarusstrats.com/index.md): Product overview, use cases, privacy model, and official download links.
-- [Icarus web version (beta)](https://beta.icarusstrats.com): Icarus in the browser, for signed-in users and share links.
+- [Icarus web version (beta)](https://app.icarusstrats.com): Icarus in the browser, for signed-in users and share links.
 - [Lineups](https://icarusstrats.com/lineups.md): How to save, find, and share lineups in Icarus.
 - [Terms of Service](https://icarusstrats.com/tos.md): Terms that govern use of Icarus services and website features.
 - [XML sitemap](https://icarusstrats.com/sitemap.xml): Canonical indexable pages.

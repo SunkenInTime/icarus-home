@@ -188,10 +188,10 @@ export default async function LineupsPage() {
                             Download for Windows
                         </a>
                         <a
-                            href="https://beta.icarusstrats.com"
+                            href={siteConfig.webAppOrigin}
                             className="icarus-button icarus-button-secondary icarus-button-lg"
                         >
-                            Open the web version
+                            Open in browser
                         </a>
                     </div>
                     <div className="mt-14">

@@ -1,9 +1,11 @@
 "use client";
 
+import { siteConfig } from "@/app/seo";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaDiscord, FaGithub } from "react-icons/fa";
+import { LuGlobe } from "react-icons/lu";
 
 import versionInfo, { type VersionInfo } from "@/app/data/versionInfo";
 import ProgressButton from "../_shared/ProgressButton";
@@ -371,13 +373,11 @@ function Hero({ swings }: { swings: BigSwings }) {
                         />
                     </span>
                     <a
-                        href={GITHUB_URL}
-                        target="_blank"
-                        rel="noreferrer"
+                        href={siteConfig.webAppOrigin}
                         className="icarus-button icarus-button-outline icarus-button-lg"
                     >
-                        <FaGithub aria-hidden />
-                        View source
+                        <LuGlobe aria-hidden />
+                        Open in browser
                     </a>
                 </div>
                 <div
