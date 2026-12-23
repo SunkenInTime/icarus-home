@@ -1,5 +1,6 @@
 "use client";
 
+import { siteConfig } from "@/app/seo";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LuCheck, LuCopy, LuDownload } from "react-icons/lu";
@@ -7,11 +8,6 @@ import { LuCheck, LuCopy, LuDownload } from "react-icons/lu";
 import Wordmark from "@/app/components/Wordmark";
 import { AnimatedSun } from "@/app/concepts/closer-to-the-sun/CloserToTheSunClient";
 import { palette } from "@/app/concepts/_shared/tokens";
-
-// The web app opens a strategy link read-only for anyone, account or not,
-// so a reader without the desktop app can still see what was shared. A
-// folder link there still asks the reader to sign in.
-const WEB_APP_ORIGIN = "https://beta.icarusstrats.com";
 
 const SHARE_CODE_PATTERN =
     /^ICR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
@@ -72,8 +68,9 @@ function deepLinkForCode(code: string) {
     return `icarus://share?code=${encodeURIComponent(code)}`;
 }
 
+// Strategies open read-only without an account. Folders require sign-in.
 function webLinkForCode(code: string) {
-    return `${WEB_APP_ORIGIN}/share/${encodeURIComponent(code)}`;
+    return `${siteConfig.webAppOrigin}/share/${encodeURIComponent(code)}`;
 }
 
 /** "opening" while the deep link is being tried, "unopened" once Icarus has not answered. */

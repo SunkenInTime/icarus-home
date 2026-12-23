@@ -4,7 +4,7 @@
 
 Icarus is local-first. The Windows desktop app works offline and keeps your playbook on your own PC, with no account, no ads, and no paid tier. Signing in with email or Discord is optional. Once you sign in, every new strategy saves to the cloud, and you can move older ones there with Move to cloud. Cloud strategies sync across every computer you sign in on and to the web beta, and teammates can edit the same board with you live. Signing in does not upload your local library on its own, and the Windows app can still export any strategy, local or cloud, as an `.ica` file. The project is Apache 2.0 licensed and built in public with the community.
 
-The web version is in beta at [beta.icarusstrats.com](https://beta.icarusstrats.com). It requires a sign-in and works with cloud strategies only (view-only share links open without an account). Replays and importing or exporting `.ica` files stay in the Windows app.
+The web version is in beta at [app.icarusstrats.com](https://app.icarusstrats.com). It requires a sign-in and works with cloud strategies only (view-only share links open without an account). Replays and importing or exporting `.ica` files stay in the Windows app.
 
 ## When to use Icarus
 
@@ -37,7 +37,7 @@ Sort your playbook with color-coded folders, keyboard shortcuts, and multi-page 
 ## Get Icarus
 
 - [Download Icarus for Windows](https://icarusstrats.com/#download)
-- [Open the web version (beta)](https://beta.icarusstrats.com)
+- [Open the web version (beta)](https://app.icarusstrats.com)
 - [Save Valorant lineups in Icarus](https://icarusstrats.com/lineups.md)
 - [View the source code](https://github.com/SunkenInTime/icarus)
 - [Join the Icarus Discord](https://discord.gg/PN2uKwCqYB)
