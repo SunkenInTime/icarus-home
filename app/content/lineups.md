@@ -22,7 +22,7 @@ Lineups live right inside the strategy they belong to, next to the plays they su
 ## Limits
 
 - Icarus stores the lineups you save and the ones your team shares with you. It is not a public lineup database.
-- The desktop app is Windows-only for now. The web beta runs in a browser, requires a sign-in and an internet connection, and works with cloud strategies only.
+- The desktop app is Windows-only for now. The web beta runs in a browser and needs an internet connection. It works without an account, but adding images, sharing, and syncing need a sign-in.
 
 ## Get Icarus
 

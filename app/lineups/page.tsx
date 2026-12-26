@@ -85,7 +85,7 @@ const FAQ = [
     },
     {
         question: "Does it run on Mac or Linux?",
-        answer: "The desktop app is Windows-only for now. On Mac or Linux, you can sign in to the web beta in your browser to view and edit your cloud strategies, lineups included.",
+        answer: "The desktop app is Windows-only for now. On Mac or Linux, use the web beta in your browser. You can try it without an account, and sign in to add images and reach your cloud strategies, lineups included.",
     },
 ] as const;
 

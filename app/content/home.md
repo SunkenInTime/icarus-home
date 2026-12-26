@@ -4,7 +4,7 @@
 
 Icarus is local-first. The Windows desktop app works offline and keeps your playbook on your own PC, with no account, no ads, and no paid tier. Signing in with email or Discord is optional. Once you sign in, every new strategy saves to the cloud, and you can move older ones there with Move to cloud. Cloud strategies sync across every computer you sign in on and to the web beta, and teammates can edit the same board with you live. Signing in does not upload your local library on its own, and the Windows app can still export any strategy, local or cloud, as an `.ica` file. The project is Apache 2.0 licensed and built in public with the community.
 
-The web version is in beta at [app.icarusstrats.com](https://app.icarusstrats.com). It requires a sign-in and works with cloud strategies only (view-only share links open without an account). Replays and importing or exporting `.ica` files stay in the Windows app.
+The web version is in beta at [app.icarusstrats.com](https://app.icarusstrats.com). You can use it without an account: strategies stay in that browser, and move into your account when you sign in. Adding images, sharing, and syncing need a sign-in. Replays and importing or exporting `.ica` files stay in the Windows app.
 
 ## When to use Icarus
 
