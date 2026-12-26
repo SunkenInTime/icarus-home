@@ -13,6 +13,7 @@ import { easing, palette } from "../_shared/tokens";
 
 import DemoVideo from "./DemoVideo";
 import FlightPath from "./FlightPath";
+import PenNudge from "./PenNudge";
 import PointerField from "./PointerField";
 import SunPreEcho, { type PreEchoShape } from "./SunPreEcho";
 import TorchlitExtras from "./TorchlitExtras";
@@ -301,6 +302,7 @@ function Headline({ perWord, underline }: { perWord: boolean; underline: boolean
 function Hero({ swings }: { swings: BigSwings }) {
     const reduceMotion = useReducedMotion();
     const [sunWarm, setSunWarm] = useState(false);
+    const [reachingForBrowser, setReachingForBrowser] = useState(false);
     const warmTimer = useRef(0);
 
     useEffect(() => () => window.clearTimeout(warmTimer.current), []);
@@ -363,7 +365,11 @@ function Hero({ swings }: { swings: BigSwings }) {
                     className="rise-in mt-8 flex flex-wrap items-center justify-center gap-4"
                     style={{ animationDelay: `${REVEAL.actions}ms` }}
                 >
-                    <span className="inline-flex" onPointerEnter={warmForABeat} onFocus={warmForABeat}>
+                    <span
+                        className="relative inline-flex"
+                        onPointerEnter={warmForABeat}
+                        onFocus={warmForABeat}
+                    >
                         <ProgressButton
                             href={win.url}
                             label="Download"
@@ -371,10 +377,15 @@ function Hero({ swings }: { swings: BigSwings }) {
                             doneLabel="Check your downloads"
                             className="icarus-button-lg"
                         />
+                        <PenNudge insisting={reachingForBrowser} />
                     </span>
                     <a
                         href={siteConfig.webAppOrigin}
                         className="icarus-button icarus-button-outline icarus-button-lg"
+                        onPointerEnter={() => setReachingForBrowser(true)}
+                        onPointerLeave={() => setReachingForBrowser(false)}
+                        onFocus={() => setReachingForBrowser(true)}
+                        onBlur={() => setReachingForBrowser(false)}
                     >
                         <LuGlobe aria-hidden />
                         Open in browser
