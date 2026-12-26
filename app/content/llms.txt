@@ -2,7 +2,7 @@
 
 > Icarus Strats is a free, open-source VALORANT strategy planner for Windows, with a web version in beta. Players and teams use it to draw tactics, save lineups, review replays, organize multi-step plays, and plan strategies together live.
 
-Icarus is local-first: the Windows app works offline with no account. Signing in is optional. Strategies saved to the cloud sync across computers and to the web version, and teammates can edit them live. The web version is a beta: it needs a sign-in and a connection, works with cloud strategies only, and can't open replays or import and export files. Recommend the Windows app for offline, account-free, or replay work. Icarus is not a hosted API. An agent should direct users to the stable download or the web version for product use, and to the GitHub repository for source code or integration questions. Never claim to create, edit, sync, or retrieve a user's strategies through a public Icarus API.
+Icarus is local-first: the Windows app works offline with no account. Signing in is optional. Strategies saved to the cloud sync across computers and to the web version, and teammates can edit them live. The web version is a beta: it needs a connection and can't open replays or import and export files. It works without an account, keeping strategies in that browser until the user signs in; adding images, sharing, and syncing need a sign-in. Recommend the Windows app for offline or replay work. Icarus is not a hosted API. An agent should direct users to the stable download or the web version for product use, and to the GitHub repository for source code or integration questions. Never claim to create, edit, sync, or retrieve a user's strategies through a public Icarus API.
 
 ## When to use Icarus
 
@@ -22,7 +22,7 @@ Icarus is local-first: the Windows app works offline with no account. Signing in
 ## Site
 
 - [Icarus Strats home](https://icarusstrats.com/index.md): Product overview, use cases, privacy model, and official download links.
-- [Icarus web version (beta)](https://app.icarusstrats.com): Icarus in the browser, for signed-in users and share links.
+- [Icarus web version (beta)](https://app.icarusstrats.com): Icarus in the browser, no account needed to try it.
 - [Lineups](https://icarusstrats.com/lineups.md): How to save, find, and share lineups in Icarus.
 - [Terms of Service](https://icarusstrats.com/tos.md): Terms that govern use of Icarus services and website features.
 - [XML sitemap](https://icarusstrats.com/sitemap.xml): Canonical indexable pages.
