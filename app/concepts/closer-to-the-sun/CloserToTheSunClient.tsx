@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { FaDiscord, FaGithub } from "react-icons/fa";
 import { LuGlobe } from "react-icons/lu";
 
+import LinuxDownload from "@/app/components/LinuxDownload";
 import versionInfo, { type VersionInfo } from "@/app/data/versionInfo";
 import ProgressButton from "../_shared/ProgressButton";
 import { easing, palette } from "../_shared/tokens";
@@ -300,7 +301,7 @@ function Headline({ perWord, underline }: { perWord: boolean; underline: boolean
     );
 }
 
-function Hero({ swings }: { swings: BigSwings }) {
+function Hero({ swings, versionInfo }: { swings: BigSwings; versionInfo: VersionInfo }) {
     const reduceMotion = useReducedMotion();
     const [sunWarm, setSunWarm] = useState(false);
     const [reachingForBrowser, setReachingForBrowser] = useState(false);
@@ -393,6 +394,7 @@ function Hero({ swings }: { swings: BigSwings }) {
                         Open in browser
                     </a>
                 </div>
+                <LinuxDownload versionInfo={versionInfo} />
                 <div
                     className="rise-lift relative mt-14 overflow-hidden rounded-2xl border"
                     style={{
@@ -714,7 +716,7 @@ export default function CloserToTheSunClient({
             {/* FlightPath threads through everything inside this wrapper. */}
             <main className="relative">
                 <FlightPath />
-                <Hero swings={swings} />
+                <Hero swings={swings} versionInfo={latestVersionInfo} />
                 {swings.reorder ? (
                     <>
                         <AgentBar />

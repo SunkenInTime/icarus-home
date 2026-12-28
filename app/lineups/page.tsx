@@ -70,7 +70,7 @@ const STEPS = [
     },
 ] as const;
 
-const FAQ = [
+const BASE_FAQ = [
     {
         question: "Is it free?",
         answer: "Yes. Icarus is free and open source under the Apache 2.0 license, with no ads and no paid tier.",
@@ -83,11 +83,20 @@ const FAQ = [
         question: "Can I browse other people's lineups?",
         answer: "Icarus is built for your own lineups and the ones your team shares with you, not a public lineup database.",
     },
-    {
-        question: "Does it run on Mac or Linux?",
-        answer: "The desktop app is Windows-only for now. On Mac or Linux, use the web beta in your browser. You can try it without an account, and sign in to add images and reach your cloud strategies, lineups included.",
-    },
 ] as const;
+
+function faqFor(hasLinuxApp: boolean) {
+    const desktop = hasLinuxApp
+        ? "Yes on Linux: download the AppImage from the home page. There is no Mac app yet, so on Mac"
+        : "The desktop app is Windows-only for now. On Mac or Linux,";
+    return [
+        ...BASE_FAQ,
+        {
+            question: "Does it run on Mac or Linux?",
+            answer: `${desktop} use the web beta in your browser. You can try it without an account, and sign in to add images and reach your cloud strategies, lineups included.`,
+        },
+    ];
+}
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
     return (
@@ -135,13 +144,14 @@ function Screenshot({ src, alt, width, height }: { src: string; alt: string; wid
 export default async function LineupsPage() {
     const latestVersion = await getLatestVersionInfo();
     const downloadUrl = latestVersion.platforms.windows.url;
+    const faq = faqFor(Boolean(latestVersion.platforms.linux));
 
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "@id": `${absoluteUrl("/lineups")}#faq`,
         url: absoluteUrl("/lineups"),
-        mainEntity: FAQ.map(({ question, answer }) => ({
+        mainEntity: faq.map(({ question, answer }) => ({
             "@type": "Question",
             name: question,
             acceptedAnswer: { "@type": "Answer", text: answer },
@@ -258,7 +268,7 @@ export default async function LineupsPage() {
                     <SectionLabel>Questions</SectionLabel>
                     <SectionTitle>Before you download.</SectionTitle>
                     <dl className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
-                        {FAQ.map(({ question, answer }) => (
+                        {faq.map(({ question, answer }) => (
                             <div key={question}>
                                 <dt className="text-[17px] font-semibold">{question}</dt>
                                 <dd className="mt-2">

@@ -12,6 +12,7 @@ import fallbackVersionInfo from "@/app/data/versionInfo";
 import DitherFire from "../_shared/DitherFire";
 import ProgressButton from "../_shared/ProgressButton";
 import { palette } from "../_shared/tokens";
+import LinuxDownload from "@/app/components/LinuxDownload";
 import Wordmark from "@/app/components/Wordmark";
 
 /**
@@ -189,6 +190,7 @@ export default function SunSection({ versionInfo }: { versionInfo: VersionInfo }
                     <p className="callsign mt-5" style={{ color: palette.muted, fontSize: 10 }}>
                         v{versionInfo.version} · {versionInfo.released}
                     </p>
+                    <LinuxDownload versionInfo={versionInfo} />
                     <motion.p
                         className="font-display mt-10 text-[19px] font-medium"
                         style={{ color: palette.fg }}

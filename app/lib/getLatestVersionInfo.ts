@@ -5,12 +5,15 @@ import fallbackVersionInfo, { VersionInfo } from "@/app/data/versionInfo";
 const GITHUB_LATEST_RELEASE_URL =
     "https://api.github.com/repos/SunkenInTime/icarus/releases/latest";
 
+const LINUX_APPIMAGE_NAME = "icarus-x86_64.AppImage";
+
 // Desktop release tags look like desktop-stable-v4.6.3+103.
 const RELEASE_TAG_PATTERN = /^(?:desktop-stable-)?v?(\d+\.\d+\.\d+)(?:\+\d+)?$/;
 
 type GitHubRelease = {
     tag_name: string;
     published_at: string;
+    assets?: { name: string; browser_download_url: string }[];
 };
 
 function formatReleaseDate(date: Date) {
@@ -49,9 +52,15 @@ export async function getLatestVersionInfo(): Promise<VersionInfo> {
         return fallbackVersionInfo;
     }
 
+    const appImage = release?.assets?.find((asset) => asset.name === LINUX_APPIMAGE_NAME);
+
     return {
         ...fallbackVersionInfo,
         version,
         released: formatReleaseDate(publishedAt),
+        platforms: {
+            ...fallbackVersionInfo.platforms,
+            linux: appImage && { url: appImage.browser_download_url },
+        },
     };
 }
