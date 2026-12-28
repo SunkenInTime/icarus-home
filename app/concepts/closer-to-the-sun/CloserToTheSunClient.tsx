@@ -1,8 +1,9 @@
 "use client";
 
-import { siteConfig } from "@/app/seo";
+import { ascent, siteConfig } from "@/app/seo";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaDiscord, FaGithub } from "react-icons/fa";
 import { LuGlobe } from "react-icons/lu";
@@ -357,12 +358,13 @@ function Hero({ swings }: { swings: BigSwings }) {
                     className="rise-in mx-auto mt-6 max-w-xl text-center text-[16.5px] leading-[1.6]"
                     style={{ color: palette.muted, animationDelay: `${REVEAL.body}ms` }}
                 >
-                    Draw executes, save lineups, and review replays on a fast desktop board.
-                    Works offline with no account, or live in the cloud with your team.
+                    Draw executes, save lineups, and plan live with your team in Icarus Strats.
+                    Start in your browser without an account or work offline on Windows.
                 </p>
 
                 <div
-                    className="rise-in mt-8 flex flex-wrap items-center justify-center gap-4"
+                    id="download"
+                    className="rise-in mt-8 flex scroll-mt-32 flex-wrap items-center justify-center gap-4"
                     style={{ animationDelay: `${REVEAL.actions}ms` }}
                 >
                     <span
@@ -391,24 +393,25 @@ function Hero({ swings }: { swings: BigSwings }) {
                         Open in browser
                     </a>
                 </div>
-                <div
-                    className="rise-lift relative mt-14 overflow-hidden rounded-2xl border"
-                    style={{
-                        borderColor: "rgba(255,255,255,0.1)",
-                        boxShadow:
-                            "0 40px 90px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(124,58,237,0.12)",
-                        animationDelay: `${REVEAL.board}ms`,
-                    }}
+                <Link
+                    href={ascent.path}
+                    className="rise-lift group relative mt-14 block text-center"
+                    style={{ animationDelay: `${REVEAL.board}ms` }}
                 >
                     <Image
-                        src="/board-preview.png"
-                        alt="The Icarus strategy board showing an Ascent attack setup with agents, abilities, drawn paths, and notes"
-                        width={2048}
-                        height={1280}
+                        src={ascent.image.url}
+                        alt={ascent.image.alt}
+                        width={ascent.image.width}
+                        height={ascent.image.height}
+                        sizes="(max-width: 1160px) calc(100vw - 48px), 1112px"
                         priority
-                        className="block h-auto w-full"
+                        className="block h-auto w-full rounded-2xl border border-white/10"
+                        style={{ boxShadow: "0 40px 90px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(124,58,237,0.12)" }}
                     />
-                </div>
+                    <span className="mt-5 inline-block text-sm text-violet-300 group-hover:underline">
+                        Get the Ascent A execute <span aria-hidden>→</span>
+                    </span>
+                </Link>
                 {/* Keep the scroll hint in flow so it always starts after the board. */}
                 <div
                     aria-hidden
@@ -510,8 +513,12 @@ function AgentBar() {
                         className="mt-5 max-w-md text-[15.5px] leading-[1.7]"
                         style={{ color: palette.muted }}
                     >
-                        The whole roster sits right beside the map instead of crammed into a
-                        bottom strip. Drop a comp, right-click for their kit, and keep talking.
+                        Drag agents onto the map and right-click for their abilities.
+                        Draw your entry routes, mark the smokes, and{" "}
+                        <Link href="/lineups" className="text-violet-300 hover:underline">
+                            save lineups
+                        </Link>{" "}
+                        with screenshots and notes right where you throw them.
                     </p>
                 </div>
 

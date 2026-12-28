@@ -3,31 +3,9 @@ export const siteConfig = {
   alternateName: "Icarus",
   url: "https://icarusstrats.com",
   webAppOrigin: "https://app.icarusstrats.com",
-  title: "Icarus Strats - Free Open-Source VALORANT Strategy Planner",
+  title: "Free VALORANT Strategy Tool & Map Planner | Icarus Strats",
   description:
-    "Free, open-source VALORANT strategy planner. Draw executes, save lineups, review replays, and plan live with your team. Local-first, no ads or paywalls.",
-  keywords: [
-    "Icarus",
-    "Icarus Strats",
-    "VALORANT strategy planner",
-    "Valorant strategy planner",
-    "Valoplant alternative",
-    "free Valoplant alternative",
-    "Valorant strat tool",
-    "Valorant strategy board",
-    "Valorant lineup planner",
-    "Valorant map planner",
-    "Valorant callout map",
-    "Valorant map drawing tool",
-    "Valorant team strategy creator",
-    "Valorant lineups notes",
-    "free Valorant strategy tool",
-    "open source Valorant planner",
-    "local-first strategy planner",
-    "Valorant live strategy planning with team",
-    "Valorant replay viewer",
-    "Valorant lineup app",
-  ],
+    "Draw on VALORANT maps, save lineups, and plan live with your team. Start in your browser without an account or review replays in the open-source Windows app.",
   ogImage: {
     url: "/og-image.png",
     width: 1200,
@@ -55,6 +33,16 @@ export const siteConfig = {
   },
   repository: "https://github.com/SunkenInTime/icarus",
   license: "https://github.com/SunkenInTime/icarus/blob/main/LICENSE",
+} as const;
+
+export const ascent = {
+  path: "/strategies/ascent-a-execute",
+  image: {
+    url: "/strategies/ascent-a-execute.png",
+    width: 1600,
+    height: 900,
+    alt: "Ascent A execute in Icarus with Omen smokes at Heaven and Tree and Jett’s entry from A Main",
+  },
 } as const;
 
 export const sameAs = [

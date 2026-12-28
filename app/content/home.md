@@ -18,6 +18,8 @@ Icarus is a desktop product with a web version, not a hosted agent API. An agent
 
 Draw directly on VALORANT maps, mark areas with circles, rectangles, and floor zones, and place agents and abilities from a side panel beside the map instead of a cramped bottom tray. Every placed item can carry a hover caption. Doors on Lotus, Summit, and Ascent open and close per page, and view cones stop at walls, smokes, and shut doors.
 
+See the [Ascent A execute](https://icarusstrats.com/strategies/ascent-a-execute.md) for an example with entry routes, smokes, and a timing cue for Jett. The editable file opens in Icarus for Windows.
+
 ### Save lineups
 
 Pin lineups right on the map with your standing spot, landing spot, name, notes, screenshots, and a YouTube link for each throw. One standing spot can link to several landings, and one landing can show throws from multiple spots. See [Save Valorant lineups in Icarus](https://icarusstrats.com/lineups.md).

@@ -3,6 +3,7 @@ import path from "node:path";
 
 const CONTENT_FILES = {
   "/": "home.md",
+  "/strategies/ascent-a-execute": "ascent-a-execute.md",
   "/lineups": "lineups.md",
   "/tos": "tos.md",
 } as const;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import SunHome from "@/app/components/SunHome";
 import { getLatestVersionInfo } from "@/app/lib/getLatestVersionInfo";
-import { absoluteUrl, sameAs, siteConfig } from "@/app/seo";
+import { absoluteUrl, ascent, sameAs, siteConfig } from "@/app/seo";
 
 export const revalidate = 3600;
 
@@ -45,7 +45,7 @@ export default async function Home() {
             operatingSystem: "Windows, Web",
             url: siteConfig.url,
             image: absoluteUrl(siteConfig.ogImage.url),
-            screenshot: absoluteUrl("/board-preview.png"),
+            screenshot: absoluteUrl(ascent.image.url),
             description: siteConfig.description,
             softwareVersion: latestVersion.version,
             downloadUrl: latestVersion.platforms.windows.url,

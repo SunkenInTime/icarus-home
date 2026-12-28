@@ -272,7 +272,7 @@ export default async function LineupsPage() {
                             Download Icarus
                         </a>
                         <Link href="/" className="icarus-button icarus-button-ghost icarus-button-lg">
-                            See everything else Icarus does
+                            Explore the VALORANT strategy tool
                         </Link>
                     </div>
                 </section>
