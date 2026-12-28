@@ -96,6 +96,27 @@ test("public agent-ready endpoints behave correctly", async (t) => {
     assert.match(response.headers.get("link") ?? "", /rel="describedby"/);
   });
 
+  await t.test("the homepage example leads to an indexable guide and an editable play", async () => {
+    const home = await (await fetch(origin)).text();
+    const path = /<a [^>]*href="(\/strategies\/[^"]+)"/.exec(home)?.[1];
+    assert.ok(path, "expected a link to the example in the initial HTML");
+
+    const guide = await fetch(origin + path);
+    assert.equal(guide.status, 200);
+    const html = await guide.text();
+    assert.ok(html.includes(`rel="canonical" href="https://icarusstrats.com${path}"`));
+    assert.doesNotMatch(html, /<meta name="(?:robots|googlebot)"[^>]*noindex/i);
+    const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
+    assert.ok(sitemap.includes(`<loc>https://icarusstrats.com${path}</loc>`));
+
+    const file = /href="([^"]+\.ica)"/.exec(html)?.[1];
+    assert.ok(file, "expected a downloadable strategy");
+    const play = await fetch(origin + file);
+    assert.equal(play.status, 200);
+    // An Icarus export is a ZIP. A fallback HTML page can also return 200.
+    assert.equal(Buffer.from(await play.arrayBuffer()).readUInt32LE(), 0x04034b50);
+  });
+
   await t.test("share cards name a picture and a video the site serves", async () => {
     for (const pathname of ["/", "/lineups"]) {
       const body = await (await fetch(`${origin}${pathname}`, { headers: { Accept: "text/html" } })).text();
@@ -123,7 +144,7 @@ test("public agent-ready endpoints behave correctly", async (t) => {
   });
 
   await t.test("canonical URLs negotiate Markdown and advertise cache variance", async () => {
-    for (const pathname of ["/", "/lineups", "/tos"]) {
+    for (const pathname of ["/", "/lineups", "/strategies/ascent-a-execute", "/tos"]) {
       const response = await fetch(`${origin}${pathname}`, {
         headers: { Accept: "text/markdown, text/html;q=0.8" },
       });
