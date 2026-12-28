@@ -42,7 +42,7 @@ export default async function Home() {
             alternateName: siteConfig.alternateName,
             applicationCategory: "GameApplication",
             applicationSubCategory: "VALORANT strategy planner",
-            operatingSystem: "Windows, Web",
+            operatingSystem: latestVersion.platforms.linux ? "Windows, Linux, Web" : "Windows, Web",
             url: siteConfig.url,
             image: absoluteUrl(siteConfig.ogImage.url),
             screenshot: absoluteUrl("/board-preview.png"),

@@ -13,7 +13,8 @@ export type VersionInfo = {
     platforms: {
         windows: PlatformInfo;
         mac: PlatformInfo;
-        linux: PlatformInfo;
+        /** Set only when the latest release carries the AppImage. */
+        linux?: { url: string };
     };
 };
 
@@ -31,7 +32,6 @@ const versionInfo: VersionInfo = {
             secondaryLabel: "Microsoft Store",
         },
         mac: { url: "https://example.com/mac", size: "123 MB" },
-        linux: { url: "https://example.com/linux", size: "123 MB" },
     },
 };
 
