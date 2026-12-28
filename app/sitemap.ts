@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: absoluteUrl("/"),
-      images: [absoluteUrl(siteConfig.ogImage.url), absoluteUrl(ascent.image.url)],
+      images: [absoluteUrl(siteConfig.ogImage.url), absoluteUrl("/board-preview.png")],
     },
     {
       url: absoluteUrl(ascent.path),

@@ -96,11 +96,8 @@ test("public agent-ready endpoints behave correctly", async (t) => {
     assert.match(response.headers.get("link") ?? "", /rel="describedby"/);
   });
 
-  await t.test("the homepage example leads to an indexable guide and an editable play", async () => {
-    const home = await (await fetch(origin)).text();
-    const path = /<a [^>]*href="(\/strategies\/[^"]+)"/.exec(home)?.[1];
-    assert.ok(path, "expected a link to the example in the initial HTML");
-
+  await t.test("the Ascent guide in the sitemap offers an editable play", async () => {
+    const path = "/strategies/ascent-a-execute";
     const guide = await fetch(origin + path);
     assert.equal(guide.status, 200);
     const html = await guide.text();

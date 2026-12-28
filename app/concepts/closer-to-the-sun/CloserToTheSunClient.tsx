@@ -1,6 +1,6 @@
 "use client";
 
-import { ascent, siteConfig } from "@/app/seo";
+import { siteConfig } from "@/app/seo";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -393,25 +393,24 @@ function Hero({ swings }: { swings: BigSwings }) {
                         Open in browser
                     </a>
                 </div>
-                <Link
-                    href={ascent.path}
-                    className="rise-lift group relative mt-14 block text-center"
-                    style={{ animationDelay: `${REVEAL.board}ms` }}
+                <div
+                    className="rise-lift relative mt-14 overflow-hidden rounded-2xl border"
+                    style={{
+                        borderColor: "rgba(255,255,255,0.1)",
+                        boxShadow:
+                            "0 40px 90px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(124,58,237,0.12)",
+                        animationDelay: `${REVEAL.board}ms`,
+                    }}
                 >
                     <Image
-                        src={ascent.image.url}
-                        alt={ascent.image.alt}
-                        width={ascent.image.width}
-                        height={ascent.image.height}
-                        sizes="(max-width: 1160px) calc(100vw - 48px), 1112px"
+                        src="/board-preview.png"
+                        alt="The Icarus strategy board showing an Ascent attack setup with agents, abilities, drawn paths, and notes"
+                        width={2048}
+                        height={1280}
                         priority
-                        className="block h-auto w-full rounded-2xl border border-white/10"
-                        style={{ boxShadow: "0 40px 90px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(124,58,237,0.12)" }}
+                        className="block h-auto w-full"
                     />
-                    <span className="mt-5 inline-block text-sm text-violet-300 group-hover:underline">
-                        Get the Ascent A execute <span aria-hidden>→</span>
-                    </span>
-                </Link>
+                </div>
                 {/* Keep the scroll hint in flow so it always starts after the board. */}
                 <div
                     aria-hidden
